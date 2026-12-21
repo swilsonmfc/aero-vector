@@ -1,0 +1,5 @@
+- [ ] `frontend/` contains a Vite project using vanilla TypeScript (no UI framework dependency in `package.json`).
+- [ ] `frontend/package-lock.json` is committed, and `npm ci` in `frontend/` exits 0 from a clean checkout.
+- [ ] `npm run build` in `frontend/` exits 0 and writes a production bundle to `frontend/dist/` containing an `index.html`.
+- [ ] Serving the built output (`npm run preview`) returns HTTP 200 for `/` with a placeholder page whose HTML includes visible placeholder text.
+- [ ] `tsc` type-checking passes as part of the build with zero errors.
