@@ -1,0 +1,6 @@
+- [ ] `README.md` has Setup, Run and Test sections, each with the exact shell command(s) to run, and every command works as written from a fresh clone of the repo after AV-1 has landed.
+- [ ] `docs/index.md` exists and states in at most one screen what aero-vector is for (predicting US domestic airline passenger demand for a flight schedule) and its constraints (US domestic only, public data only).
+- [ ] `docs/index.md` is linked from `README.md`, and every relative link in `README.md` and `docs/index.md` resolves to an existing file.
+- [ ] The repo's `CLAUDE.md` exists and gives the setup, test and run commands, the package layout, and the constraints (US domestic only, public data only) an agent must respect.
+- [ ] The commands in `CLAUDE.md` are identical to those in `README.md`.
+- [ ] The README wording is clear to a new contributor with no prior context (judgment)
