@@ -1,0 +1,8 @@
+- [ ] `uv sync` exits 0 on a clean checkout and creates the environment from `pyproject.toml` and `uv.lock`
+- [ ] `uv run pytest` exits 0 and runs at least one test, the smoke test under `tests/`
+- [ ] The smoke test imports `aero_vector` from `src/aero_vector` and asserts the import succeeds
+- [ ] `uv run ruff check .` exits 0 on the skeleton
+- [ ] `pyproject.toml` configures pytest and ruff, and `.python-version` pins the interpreter version
+- [ ] `uv.lock` is committed and `uv sync --locked` exits 0 (the lock matches `pyproject.toml`)
+- [ ] `.gitignore` excludes `.venv/`, `__pycache__/` and tool caches, and `.editorconfig` is present
+- [ ] `LICENSE` is the MIT license text
