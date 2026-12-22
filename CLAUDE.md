@@ -38,7 +38,9 @@ uv run ruff check .
 - `tests/`: pytest tests
 - `docs/`: documentation, starting at `docs/index.md`
 - `work/<TICKET>/`: plan-of-record per ticket (factory), not product code
-- The Vite front end is added by AV-3 and is not in the repo yet.
+- `frontend/`: Vite + vanilla TypeScript placeholder (npm only; Node pinned in `mise.toml`).
+  From `frontend/`: `npm ci`, `npm run build` (runs `tsc` then Vite), `npm run preview`,
+  `npm test` (build, then checks `dist/` is served with HTTP 200).
 
 ## Constraints
 
