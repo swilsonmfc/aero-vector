@@ -1,0 +1,6 @@
+- [ ] `.github/workflows/ci.yml` exists, is valid GitHub Actions YAML, and triggers on `push` to `main` and on `pull_request`.
+- [ ] The workflow has a Python job that runs `uv sync --locked`, then `ruff` (lint), then `pytest`, in that order. The job fails if any step exits non-zero.
+- [ ] The workflow has a separate front-end job that runs `npm ci` and then `npm run build`. The job fails if either step exits non-zero.
+- [ ] The Python and front-end jobs run independently, with no `needs:` between them, so one failing does not skip the other.
+- [ ] The first workflow run on a pull request shows both jobs green on the head commit of this ticket's branch.
+- [ ] The Python job fails when `uv.lock` is out of date with `pyproject.toml`, which is what `--locked` enforces.
