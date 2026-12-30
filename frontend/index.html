@@ -3,12 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aero-vector</title>
+    <title>aero-vector results</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      table { border-collapse: collapse; margin-bottom: 1.5rem; }
+      th, td { border: 1px solid #999; padding: 0.25rem 0.6rem; text-align: right; }
+      th[scope="row"], thead th { text-align: left; }
+      caption { text-align: left; font-weight: bold; padding-bottom: 0.3rem; }
+      #error { border: 2px solid #b00; padding: 0.75rem; }
+    </style>
   </head>
   <body>
     <div id="app">
-      <h1>aero-vector</h1>
-      <p>Placeholder page: the front end is not built yet.</p>
+      <h1>aero-vector results</h1>
+      <main id="results"><p>Loading results.json...</p></main>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
