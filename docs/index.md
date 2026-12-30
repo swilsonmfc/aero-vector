@@ -87,6 +87,49 @@ New fields in the results file:
 - `population_input`: source, URL, `vintage_year`, `column`, `sha256`, `delineation`, the CBSA counts
   and `pairs_without_population`.
 
+## Income input
+
+Median household income is the mass of two more gravity variants, `income_metro` and
+`income_wider_area`: `passengers = scale * (inc_a * inc_b) ** alpha * miles ** -decay`, fitted by the
+same code as `population`. They are compared with the distance-only baseline and with population alone.
+
+- **Source:** US Census Bureau American Community Survey (ACS) 5-year estimates, table **B19013**
+  (median household income in the past 12 months, variable `B19013_001E`), vintage **2023**
+  (2019-2023), from the open Census data API (public, no key or login). The URLs, vintage year and
+  SHA-256 of both downloads are pinned in `data/income_pins.json`.
+  `uv run python -m aero_vector.income --pin` records the checksums once and `--fetch` verifies them;
+  the raw files land in `data/raw/income/`, which is git-ignored.
+- **Delineation:** the estimates must be on the CBSA delineation recorded for the geography files
+  (OMB Bulletin 23-01), checked the same way as population. The CBSA code is the same key population
+  uses (the five-digit CBSA code as a string).
+- **Two values per CBSA:** `metro` is the CBSA's own median household income. `wider` is the median
+  household income of the **combined statistical area (CSA)** the CBSA belongs to, taken from the ACS
+  CSA table; CBSA to CSA membership comes from the Census delineation file `geography` already pins
+  (`CSA Code` column). A CBSA that is in no CSA is its own wider area, so its `wider` equals its
+  `metro`.
+- **Run:** `uv run python -m aero_vector.gravity_income --year 2023 --seed 0` (after
+  `population --fetch`, `income --fetch` and `geography --fetch`) rewrites
+  `results/gravity_baseline_<year>.json` and writes `results/population_exclusions_<year>.json` and
+  `results/income_exclusions_<year>.json`. The same inputs and seed give the same file.
+- **Exclusions:** a CBSA with no usable metro income, or whose CSA has none, is listed in the income
+  exclusion report with the count and the reason. Nothing is filled with zero. Pairs touching it are
+  not scored by the income variants; the baseline and population are scored on the same pairs.
+
+New fields in the results file (same `schema_version`):
+
+- `variants.income_metro`, `variants.income_wider_area`: `parameters` (`scale`, `alpha`, `decay`,
+  training-pair counts), `mse`, `mae`, `log_mse`, `log_mae` on the held-out pairs that have
+  population and income at both ends, `heldout_pairs`, `heldout_pairs_without_income`,
+  `distance_only_same_pairs` and `population_same_pairs` (those models' four metrics on the same
+  pairs), `gain_over_distance_only` and `gain_over_population` (per metric, `absolute` is the other
+  model's error minus the income variant's and `percent` is that as a percent of the other model's
+  error, `null` if that error is zero; positive means income has lower error), and
+  `beats_distance_only` / `beats_population` (per metric, true when the income variant's error is
+  lower). A null or negative gain over population is recorded as a result.
+- `holdout_cbsas.variants` carries the same two blocks for the split that holds out whole CBSAs.
+- `income_input`: source, table, variable, `vintage_year`, URLs, `sha256` per file, `delineation`,
+  the CBSA counts and `pairs_without_income`.
+
 ## Next
 
 - Setup, run and test commands: [README](../README.md)

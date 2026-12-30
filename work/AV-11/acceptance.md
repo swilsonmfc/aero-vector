@@ -1,0 +1,8 @@
+- [ ] Median household income by CBSA is loaded from a public source (for example the Census ACS 5-year table B19013), and the source name, table and vintage are recorded in the repo docs.
+- [ ] Every market endpoint in the model's held-out and training pairs is joined to a CBSA income value; the number of endpoints with no income match is reported, and the join fails loudly (or lists them) rather than silently filling zeros.
+- [ ] Each endpoint carries two income values: a metro value (the CBSA's own median household income) and a wider-area value; the doc states how the wider area is defined, and a unit test on a small fixture checks both values for at least one endpoint.
+- [ ] A test checks the loader on a small fixture: expected row count, no negative or null incomes after the join, and the CBSA codes join on the same key population uses.
+- [ ] Held-out error is computed for three models on the same held-out pairs: the distance-only baseline, baseline plus population (AV-10), and baseline plus income (metro and wider-area values both tried). Each reports the same error metric as AV-10, as numbers in a results file.
+- [ ] The results file reports the error gain of income over the baseline and of income over population alone (both as absolute and percent change). A null or negative gain over population is written down as a result, not treated as a failure.
+- [ ] Rerunning the evaluation with the same inputs and seed reproduces the reported errors exactly.
+- [ ] `uv run pytest` and `uv run ruff check .` pass, and the loader uses no data that needs a licence or login (judgment)
