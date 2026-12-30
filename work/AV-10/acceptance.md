@@ -1,0 +1,9 @@
+- [ ] Population is loaded from a public, freely downloadable CBSA-level source (for example Census Bureau population estimates), with the source URL, vintage year and a checksum recorded, and the raw file is git-ignored
+- [ ] Every CBSA in the AV-8 pair universe either has a population value or is listed in a written exclusion report with the count and the reason; no CBSA is dropped silently
+- [ ] The population join is covered by a test on a small checked-in fixture, including a CBSA with no population match and a same-CBSA pair
+- [ ] The gravity model gains a population variant that uses origin and destination population as mass, fitted on the same train/test splits and the same pair universe as the distance-only baseline
+- [ ] MSE and MAE, in passengers and on log scale, are reported for the population variant on held-out pairs, including the split that holds out whole CBSAs, with the same metric code as the baseline
+- [ ] The population variant and the distance-only baseline are written to the versioned results file that AV-9 produces, in the same schema, with the gain over the baseline for each metric
+- [ ] The re-measured error is reproducible: two runs with the same seed give identical metrics
+- [ ] The population variant's MSE and MAE on held-out pairs are lower than the distance-only baseline's, or the results file and the ticket say plainly that it did not beat it and by how much
+- [ ] `uv run pytest` and `uv run ruff check .` exit 0, and `uv sync --locked` exits 0 if dependencies changed

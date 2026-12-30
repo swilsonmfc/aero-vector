@@ -56,6 +56,37 @@ always give the same file.
 
 The baseline is the figure the QSI stage later tries to beat.
 
+## Population input
+
+Origin and destination population are the masses of a third gravity variant, `population`:
+`passengers = scale * (pop_a * pop_b) ** alpha * miles ** -decay`.
+
+- **Source:** US Census Bureau Population Estimates Program, CBSA totals 2020-2023 (public, free),
+  `POPESTIMATE2023`. The URL, vintage year and SHA-256 are pinned in `data/population_pins.json`.
+  `uv run python -m aero_vector.population --pin` records the checksum once and `--fetch` verifies
+  it; the raw file lands in `data/raw/population/`, which is git-ignored.
+- **Delineation:** the estimates must be on the CBSA delineation recorded for the geography files
+  (OMB Bulletin 23-01). A mismatch stops the run with an error.
+- **Run:** `uv run python -m aero_vector.gravity_population --year 2023 --seed 0` rewrites
+  `results/gravity_baseline_<year>.json` (same `schema_version`, new fields below) and writes
+  `results/population_exclusions_<year>.json`.
+- **Exclusions:** a CBSA with no usable population row is listed in the exclusion report with the
+  count and the reason. Pairs touching it are not scored by the population variant; the
+  distance-only baseline is scored on the same pairs when the gain is measured.
+
+New fields in the results file:
+
+- `variants.population`: `parameters` (`scale`, `alpha`, `decay`, and the training-pair counts),
+  `mse`, `mae`, `log_mse`, `log_mae` on the held-out pairs that have population at both ends,
+  `heldout_pairs`, `heldout_pairs_without_population`, `distance_only_same_pairs` (the baseline's
+  four metrics on those same pairs), `gain_over_distance_only` (baseline minus variant for each
+  metric; positive means the population variant has lower error) and `beats_distance_only`
+  (per metric, true when the variant's error is lower).
+- `holdout_cbsas`: the same variants scored on a split that holds out whole CBSAs
+  (`holdout_fraction`, `train_pairs`, `heldout_pairs`, and `variants`, each with the metrics above).
+- `population_input`: source, URL, `vintage_year`, `column`, `sha256`, `delineation`, the CBSA counts
+  and `pairs_without_population`.
+
 ## Next
 
 - Setup, run and test commands: [README](../README.md)
