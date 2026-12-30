@@ -21,6 +21,8 @@ the model scores it, and the change is kept only if it beats the best schedule s
 ## Constraints
 
 - **US domestic only.** This matches DB1B's coverage.
+- **Non-US place ids are allowed in the schema, but empty.** The schema accepts non-US place
+  ids; in the shipped target they carry no data and nothing is scored.
 - **Public data only.** Every input is freely obtainable, so anyone can reproduce the model.
   Schedules come from two BTS (Bureau of Transportation Statistics) datasets: On-Time
   Performance and T-100 Segment.
