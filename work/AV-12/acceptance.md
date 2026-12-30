@@ -1,0 +1,9 @@
+- [ ] The page loads the results file and renders a variants table with one row per variant, showing its error metrics and its gain over the baseline variant (the baseline row shows no gain)
+- [ ] The gain column is computed as the relative reduction in error against the baseline, and a null or negative gain is displayed as such, not hidden or errored
+- [ ] A predicted-vs-actual chart renders as inline SVG with log-log axes, one point per market pair in the file, and a y = x reference line
+- [ ] An error-by-size-band chart renders as inline SVG with one bar per size band in the file, labelled with the band
+- [ ] A largest-residuals table lists the top N (N = 10) pairs by absolute residual, sorted descending
+- [ ] A small sample results file is checked in under `frontend/` and a frontend test renders the page from it, asserting the number of table rows, the number of plotted points, the number of bars and the first (largest) residual row
+- [ ] `npm test` in `frontend/` exits 0 and includes that render test; the placeholder-text check in `scripts/check-dist.mjs` is updated to the new page
+- [ ] `npm run build` exits 0 (the CI frontend job), with no new runtime dependencies in `frontend/package.json`
+- [ ] A missing or malformed results file shows a readable error message on the page instead of a blank page (judgment)

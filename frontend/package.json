@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "npm run build && node scripts/check-dist.mjs"
+    "test": "tsc -p tsconfig.test.json && node --test tests/render.test.mjs && npm run build && node scripts/check-dist.mjs"
   },
   "devDependencies": {
     "typescript": "~5.8.3",

@@ -1,0 +1,27 @@
+{
+  "baseline": "distance_only",
+  "variants": {
+    "constant_mass": { "heldout_pairs": 12, "log_mae": 0.52, "log_mse": 0.41, "mae": 1500.0, "mse": 4000000.0 },
+    "distance_only": { "heldout_pairs": 12, "log_mae": 0.48, "log_mse": 0.38, "mae": 1000.0, "mse": 2500000.0 },
+    "population": { "heldout_pairs": 12, "log_mae": 0.3, "log_mse": 0.2, "mae": 700.0, "mse": 1200000.0 }
+  },
+  "pairs": [
+    { "pair": "35620-31080", "actual": 1000, "predicted": 800 },
+    { "pair": "16980-19100", "actual": 5000, "predicted": 3500 },
+    { "pair": "12060-33100", "actual": 250, "predicted": 300 },
+    { "pair": "47900-37980", "actual": 12000, "predicted": 9000 },
+    { "pair": "41860-38060", "actual": 800, "predicted": 900 },
+    { "pair": "26420-19820", "actual": 40, "predicted": 60 },
+    { "pair": "14460-12580", "actual": 3000, "predicted": 2000 },
+    { "pair": "40140-42660", "actual": 150, "predicted": 120 },
+    { "pair": "45300-36740", "actual": 650, "predicted": 710 },
+    { "pair": "31080-35620", "actual": 20000, "predicted": 15000 },
+    { "pair": "29820-38900", "actual": 90, "predicted": 85 },
+    { "pair": "33460-41740", "actual": 7000, "predicted": 7400 }
+  ],
+  "size_bands": [
+    { "band": "small", "mae": 40.0 },
+    { "band": "medium", "mae": 300.0 },
+    { "band": "large", "mae": 2400.0 }
+  ]
+}
