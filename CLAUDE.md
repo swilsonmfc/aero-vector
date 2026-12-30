@@ -45,6 +45,8 @@ uv run ruff check .
 ## Constraints
 
 - **US domestic markets only.** International markets are out of scope.
+- **Non-US place ids are allowed in the schema, but empty.** The schema accepts non-US place
+  ids; in the shipped target they carry no data and nothing is scored.
 - **Public data only.** No licensed sources. Every input must be freely obtainable so anyone
   can reproduce the model; schedules come from BTS On-Time Performance and T-100 Segment.
 - Predict passengers and share, not fares or revenue.

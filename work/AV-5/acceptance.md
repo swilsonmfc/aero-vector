@@ -1,0 +1,6 @@
+- [ ] `CLAUDE.md` Constraints still say scoring and the shipped target are US domestic markets only.
+- [ ] `CLAUDE.md` states that the schema allows non-US place ids, and that they are empty (no data, nothing scored) in the shipped target.
+- [ ] `docs/index.md` Constraints say the same two things (US domestic scoring and shipped target; non-US place ids allowed in the schema, empty).
+- [ ] The "International markets" non-goal is not removed or weakened in either file, and no new in-scope international market is claimed (judgment)
+- [ ] `CLAUDE.md` and `docs/index.md` agree with each other on the wording of the US-domestic and non-US place id statements (judgment)
+- [ ] The diff touches only `CLAUDE.md` and `docs/index.md`, and `uv run ruff check .` and `uv run pytest` still pass.
