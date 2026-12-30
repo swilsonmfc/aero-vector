@@ -1,0 +1,17 @@
+{
+  "year": 2023,
+  "source": "US Census Bureau, Population Estimates Program, Metropolitan and Micropolitan Statistical Areas Totals: 2020-2023",
+  "column": "POPESTIMATE2023",
+  "delineation": {
+    "source": "OMB Bulletin 23-01, Census Bureau CBSA delineation file list1_2023.xlsx",
+    "date": "2023-07-01"
+  },
+  "files": [
+    {
+      "role": "population",
+      "name": "cbsa-est2023-alldata.csv",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/metro/totals/cbsa-est2023-alldata.csv",
+      "sha256": null
+    }
+  ]
+}
