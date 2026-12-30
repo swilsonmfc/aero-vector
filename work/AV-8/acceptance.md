@@ -1,0 +1,9 @@
+- [ ] A function builds the control market size (passengers) per CBSA pair from DB1C, and scales a sampled count up by the sampling rate, so a 10% sample's counts are multiplied by 10.
+- [ ] The pair universe is documented in code and docs: which CBSA pairs are included (US domestic, directed or undirected stated explicitly) and how many pairs result for the chosen year.
+- [ ] The zero rule is explicit and tested: a pair in the universe with no DB1C passengers gets a target of 0, not a missing row. A test covers one such pair.
+- [ ] The data year is a single named parameter, recorded in the results file.
+- [ ] A metrics function returns MSE and MAE in passengers and MSE and MAE on log scale. The log-scale form handles zeros as stated (for example log1p) and the choice is documented. A unit test checks all four against hand-computed values on a small example.
+- [ ] Metrics are reported over repeated random splits of pairs, with a fixed seed and at least 10 repeats, giving the mean and standard deviation of each metric.
+- [ ] A second split holds out whole CBSAs, so no held-out pair has a CBSA that appears in any training pair. A test asserts that no held-out CBSA appears in training.
+- [ ] Running the report twice with the same seed gives identical numbers.
+- [ ] The target and the metric report are written to a versioned results file with the year, seed, split counts and metrics.
