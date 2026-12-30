@@ -1,0 +1,19 @@
+{
+  "year": 2023,
+  "vintage": null,
+  "source": "https://transtats.bts.gov/PREZIP/ (BTS Airline Origin and Destination Survey, DB1B)",
+  "files": [
+    {"name": "Origin_and_Destination_Survey_DB1BCoupon_2023_1.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BCoupon_2023_1.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BCoupon_2023_2.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BCoupon_2023_2.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BCoupon_2023_3.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BCoupon_2023_3.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BCoupon_2023_4.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BCoupon_2023_4.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BMarket_2023_1.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BMarket_2023_1.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BMarket_2023_2.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BMarket_2023_2.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BMarket_2023_3.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BMarket_2023_3.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BMarket_2023_4.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BMarket_2023_4.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BTicket_2023_1.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BTicket_2023_1.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BTicket_2023_2.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BTicket_2023_2.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BTicket_2023_3.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BTicket_2023_3.zip", "sha256": null},
+    {"name": "Origin_and_Destination_Survey_DB1BTicket_2023_4.zip", "url": "https://transtats.bts.gov/PREZIP/Origin_and_Destination_Survey_DB1BTicket_2023_4.zip", "sha256": null}
+  ]
+}
