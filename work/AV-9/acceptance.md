@@ -1,0 +1,8 @@
+- [ ] A gravity-inputs step assembles, per CBSA pair, the inputs the two variants need (distance and the market-size target from AV-8's DB1C target), and fails with a clear error if a required input is missing.
+- [ ] The distance-only variant (size ~ f(distance)) is regressed against the market-size target on the training pairs and its fitted parameters are recorded.
+- [ ] The constant-mass variant (masses held constant, distance-decay fitted) is regressed against the same target on the same pairs and its fitted parameters are recorded.
+- [ ] Both variants report MSE and MAE on the held-out pairs, computed with the metric functions from AV-8 (not reimplemented).
+- [ ] Running the fit twice on the same inputs produces identical parameters and identical MSE and MAE (fixed seed and split, reproducible).
+- [ ] The run writes a versioned results file holding, for each variant, its parameters, MSE, MAE, the held-out pair count and the schema version; a test loads it back and checks those fields.
+- [ ] Tests run on a small synthetic fixture (no network, no licensed data) and `uv run pytest` and `uv run ruff check .` pass.
+- [ ] The results file's field layout is documented in `docs/index.md` so the results view can read it (judgment)
