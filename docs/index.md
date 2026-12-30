@@ -35,6 +35,27 @@ the model scores it, and the change is kept only if it beats the best schedule s
 - The market-size target (pair universe, zero rule, year) and the error metrics:
   [market_size.md](market_size.md)
 
+## Gravity baseline results
+
+`uv run python -m aero_vector.gravity_baseline --year 2023 --seed 0` fits two gravity variants
+against the market-size target and writes `results/gravity_baseline_<year>.json`. It needs the
+target (`market_size`) and the CBSA distances (`geography --build`). The same inputs and seed
+always give the same file.
+
+- `schema_version`: integer, currently `1`; bumped when a field is renamed, removed or changes meaning.
+- `year`, `seed`, `target_file`: what the run used.
+- `test_fraction`: share of pairs held out; `pairs`, `train_pairs`, `heldout_pairs`: pair counts.
+- `variants`: an object keyed by variant name, `distance_only` and `constant_mass`. Each holds:
+  - `parameters`: the fitted values. `distance_only`: `intercept`, `slope`, with
+    `passengers = intercept + slope * ln(miles)`. `constant_mass`: `scale`, `decay`, with
+    `passengers = scale * miles ** -decay` (masses held constant), plus `train_pairs_fitted`, the
+    training pairs with passengers above zero that the log fit used. Both also carry `train_pairs`.
+  - `mse`, `mae`: error in passengers on the held-out pairs.
+  - `log_mse`, `log_mae`: the same on `log1p` scale.
+  - `heldout_pairs`: number of held-out pairs the errors are over.
+
+The baseline is the figure the QSI stage later tries to beat.
+
 ## Next
 
 - Setup, run and test commands: [README](../README.md)
