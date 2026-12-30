@@ -1,0 +1,12 @@
+{
+  "delineation": {
+    "source": "OMB Bulletin 23-01, Census Bureau CBSA delineation file list1_2023.xlsx",
+    "date": "2023-07-01"
+  },
+  "files": [
+    {"role": "airports", "name": "apt_csv.zip", "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/2023-12-28_APT_CSV.zip", "sha256": null},
+    {"role": "delineation", "name": "list1_2023.xlsx", "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx", "sha256": null},
+    {"role": "cbsa_gazetteer", "name": "2023_Gaz_cbsa_national.zip", "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cbsa_national.zip", "sha256": null},
+    {"role": "counties", "name": "2023_Gaz_counties_national.zip", "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip", "sha256": null}
+  ]
+}

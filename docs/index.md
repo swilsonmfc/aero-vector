@@ -30,6 +30,8 @@ the model scores it, and the change is kept only if it beats the best schedule s
 ## Data
 
 - What DB1B and DB1C are, and how they are fetched: [db1c.md](db1c.md)
+- How airports map to CBSAs, how CBSA distances are measured, and the rules for rural
+  airports, territories and same-CBSA pairs: [geography.md](geography.md)
 
 ## Next
 
