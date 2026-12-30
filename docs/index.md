@@ -27,6 +27,10 @@ the model scores it, and the change is kept only if it beats the best schedule s
   Schedules come from two BTS (Bureau of Transportation Statistics) datasets: On-Time
   Performance and T-100 Segment.
 
+## Data
+
+- What DB1B and DB1C are, and how they are fetched: [db1c.md](db1c.md)
+
 ## Next
 
 - Setup, run and test commands: [README](../README.md)
