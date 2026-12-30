@@ -1,0 +1,8 @@
+[
+  ["NAME", "B19013_001E", "metropolitan statistical area/micropolitan statistical area"],
+  ["Alpha, AA Metro Area", "80000", "10000"],
+  ["Beta, BB Metro Area", "60000", "20000"],
+  ["Gamma, CC Micro Area", "45000", "30000"],
+  ["Delta, DD Micro Area", "-666666666", "40000"],
+  ["Epsilon, EE Micro Area", null, "50000"]
+]

@@ -1,0 +1,24 @@
+{
+  "year": 2023,
+  "source": "US Census Bureau, American Community Survey 5-year estimates (2019-2023)",
+  "table": "B19013",
+  "variable": "B19013_001E",
+  "delineation": {
+    "source": "OMB Bulletin 23-01, Census Bureau CBSA delineation file list1_2023.xlsx",
+    "date": "2023-07-01"
+  },
+  "files": [
+    {
+      "role": "cbsa_income",
+      "name": "acs5-2023-b19013-cbsa.json",
+      "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,B19013_001E&for=metropolitan%20statistical%20area/micropolitan%20statistical%20area:*",
+      "sha256": null
+    },
+    {
+      "role": "csa_income",
+      "name": "acs5-2023-b19013-csa.json",
+      "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,B19013_001E&for=combined%20statistical%20area:*",
+      "sha256": null
+    }
+  ]
+}
